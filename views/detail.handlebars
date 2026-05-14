@@ -1,0 +1,26 @@
+<div class="container">
+    <h1>Detalles de Mascota</h1>
+
+    {{#if item}}
+        <div class="mascota-detail">
+            <h2>{{item.nombre}}</h2>
+            <p><strong>Especie:</strong> {{item.especie}}</p>
+            <p><strong>ID:</strong> {{item.id}}</p>
+            {{#if ../isMascotas}}
+                <p><strong>Dueño:</strong> {{item.dueno}}</p>
+                <p><strong>RUT del Dueño:</strong> {{item.rut_dueno}}</p>
+            {{/if}}
+        </div>
+
+        <div class="actions">
+            <a href="/?type={{type}}" class="btn">Volver al catálogo</a>
+            <form action="/eliminar/{{type}}/{{item.id}}" method="POST" style="display: inline;">
+                <input type="hidden" name="_method" value="DELETE">
+                <button type="submit" class="btn btn-danger">Eliminar Mascota</button>
+            </form>
+        </div>
+    {{else}}
+        <div class="error">Mascota no encontrada</div>
+        <a href="/" class="btn">Volver al inicio</a>
+    {{/if}}
+</div>

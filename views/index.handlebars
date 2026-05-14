@@ -1,0 +1,39 @@
+<div class="container">
+    <h1>Catálogo de Mascotas</h1>
+
+    {{#if error}}
+        <div class="error">{{error}}</div>
+    {{/if}}
+
+    {{#if type}}
+        <div class="actions">
+            <a href="/agregar" class="btn">Agregar Mascota</a>
+            <a href="/?type={{type}}&sort=nombre" class="btn">Ordenar por Nombre</a>
+            <a href="/?type={{type}}&sort=especie" class="btn">Ordenar por Especie</a>
+        </div>
+
+        <div class="mascotas-grid">
+            {{#each items}}
+                <div class="mascota-card">
+                    <h3>{{this.nombre}}</h3>
+                    <p><strong>Especie:</strong> {{this.especie}}</p>
+                    {{#if ../isMascotas}}
+                        <p><strong>Dueño:</strong> {{this.dueno}}</p>
+                    {{/if}}
+                    <div class="card-actions">
+                        <a href="/detail/{{../type}}/{{@index}}" class="btn btn-small">Ver Detalles</a>
+                        <form action="/eliminar/{{../type}}/{{this.id}}" method="POST" style="display: inline;">
+                            <input type="hidden" name="_method" value="DELETE">
+                            <button type="submit" class="btn btn-small btn-danger">Eliminar</button>
+                        </form>
+                    </div>
+                </div>
+            {{/each}}
+        </div>
+    {{else}}
+        <div class="welcome">
+            <p>Selecciona un tipo de catálogo:</p>
+            <a href="/?type=mascotas" class="btn">Ver Mascotas</a>
+        </div>
+    {{/if}}
+</div>
